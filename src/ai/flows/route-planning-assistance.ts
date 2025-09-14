@@ -28,7 +28,7 @@ const RouteSegmentSchema = z.object({
     .string()
     .describe('The mode of transport for this segment (e.g., walk, bus, metro, taxi).'),
   duration: z.string().describe('The estimated duration for this segment (e.g., "15 min").'),
-  cost: z.number().describe('The estimated cost for this segment in Indian Rupees (₹).'),
+  cost: z.number().describe('The estimated cost for this segment in Indian Rupees.'),
   details: z.string().describe('Specific details for this segment, like bus number or metro line.'),
 });
 
@@ -37,7 +37,7 @@ const RouteSuggestionSchema = z.object({
   routeName: z.string().describe('A descriptive name for the entire route (e.g., "The Scenic Metro Path").'),
   segments: z.array(RouteSegmentSchema).describe('The sequence of segments that make up this route.'),
   totalTime: z.string().describe('The total estimated time for the entire route.'),
-  totalCost: z.number().describe('The total estimated cost for the entire route in Indian Rupees (₹).'),
+  totalCost: z.number().describe('The total estimated cost for the entire route in Indian Rupees.'),
   userSentimentSummary: z
     .string()
     .describe('A summary of user sentiment regarding this route, derived from imagined user reviews.'),
@@ -73,7 +73,7 @@ For each route, you must provide:
 2.  **Route Segments:** A detailed breakdown of the journey into segments. Each segment must have:
     - \`transportType\`: The mode of transport (e.g., walk, bus, metro, taxi).
     - \`duration\`: Estimated time for the segment.
-    - \`cost\`: Estimated cost in Indian Rupees (₹).
+    - \`cost\`: Estimated cost in Indian Rupees.
     - \`details\`: Specific info like a bus number ('Bus 74A'), metro line ('Blue Line'), or direction ('Walk towards City Park').
 3.  **Totals:** The \`totalTime\` and \`totalCost\` for the entire route.
 4.  **User Sentiment:** A brief, imagined summary of the user experience (e.g., "Praised for its scenic views, but can be crowded during peak hours.").
@@ -85,17 +85,15 @@ For each route, you must provide:
 *   **Preference:** {{{preferences}}}
 *   **Notes:** {{{notes}}}
 
-**Available Transport Methods:**
-*   Bus
-*   Metro
-*   Train
-*   Taxi
-*   Auto-rickshaw (Auto)
-*   Shuttle
-*   Walking
-*   Bike Share
+**Available Transport Methods & Realistic Cost Guidelines (in Indian Rupees):**
+*   **Bus:** ₹10 - ₹50 per segment.
+*   **Metro/Train:** ₹20 - ₹60 per segment.
+*   **Taxi:** ₹100 - ₹500 depending on distance and time.
+*   **Auto-rickshaw (Auto):** ₹50 - ₹250.
+*   **Shuttle:** ₹40 - ₹150.
+*   **Walking/Bike Share:** Should generally have a cost of ₹0 unless it's a rental.
 
-Generate a diverse list of suggestions that reflect the user's preference and notes. For a 'balanced' preference, suggest a route that might combine a metro ride with a scenic walk. For 'cheapest', prioritize buses and walking. For 'fastest', prefer taxis and metro. If the user provides notes, heavily factor them into your suggestions. For example, if they mention "stroller access", avoid routes with many stairs. Ensure the generated data is realistic. Make the journey sound appealing!`,
+Generate a diverse list of suggestions that reflect the user's preference and notes. For a 'balanced' preference, suggest a route that might combine a metro ride with a scenic walk. For 'cheapest', prioritize buses and walking. For 'fastest', prefer taxis and metro. If the user provides notes, heavily factor them into your suggestions. For example, if they mention "stroller access", avoid routes with many stairs. Ensure the generated data, especially the cost, is realistic and aligns with the provided guidelines. Make the journey sound appealing!`,
 });
 
 // Define the Genkit flow for route planning
