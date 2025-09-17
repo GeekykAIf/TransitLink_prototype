@@ -1,3 +1,4 @@
-import {createApp} from '@genkit-ai/next';
+import {createNextApiHandler} from '@genkit-ai/next/server';
 import {ai} from '@/ai/genkit';
-export const {GET, POST} = createApp(ai);
+
+export const {GET, POST} = createNextApiHandler({ai});
