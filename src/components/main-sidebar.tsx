@@ -228,7 +228,7 @@ export function MainSidebar() {
       </SidebarContent>
       <SidebarSeparator />
       <SidebarFooter className="flex flex-col gap-2 p-2">
-        <div className="flex w-full items-center justify-center gap-2">
+        <div className="flex w-full items-center justify-center gap-4">
             <EmergencySOS />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
