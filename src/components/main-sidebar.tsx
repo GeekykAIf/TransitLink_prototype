@@ -144,46 +144,58 @@ export function MainSidebar() {
         <SidebarSeparator />
         <SidebarMenu>
           <SidebarMenuItem>
-            <Link href="/profile" onClick={handleLinkClick}>
+            <Link href="/profile" onClick={handleLinkClick} passHref>
               <SidebarMenuButton
+                asChild
                 isActive={pathname === '/profile'}
                 tooltip={t('Profile')}
               >
-                <User />
-                <span>{t('Profile')}</span>
+                <span>
+                  <User />
+                  <span>{t('Profile')}</span>
+                </span>
               </SidebarMenuButton>
             </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <Link href="/settings" onClick={handleLinkClick}>
+            <Link href="/settings" onClick={handleLinkClick} passHref>
               <SidebarMenuButton
+                asChild
                 isActive={pathname === '/settings'}
                 tooltip={t('Settings')}
               >
-                <Settings />
-                <span>{t('Settings')}</span>
+                <span>
+                  <Settings />
+                  <span>{t('Settings')}</span>
+                </span>
               </SidebarMenuButton>
             </Link>
           </SidebarMenuItem>
             <SidebarMenuItem>
-                <Link href="/notifications" onClick={handleLinkClick}>
+                <Link href="/notifications" onClick={handleLinkClick} passHref>
                     <SidebarMenuButton
+                    asChild
                     isActive={pathname === '/notifications'}
                     tooltip={t('Notifications')}
                     >
-                    <Bell />
-                    <span>{t('Notifications')}</span>
+                     <span>
+                        <Bell />
+                        <span>{t('Notifications')}</span>
+                     </span>
                     </SidebarMenuButton>
                 </Link>
             </SidebarMenuItem>
           <SidebarMenuItem>
-            <Link href="/support" onClick={handleLinkClick}>
+            <Link href="/support" onClick={handleLinkClick} passHref>
               <SidebarMenuButton
+                asChild
                 isActive={pathname === '/support'}
                 tooltip={t('Help & Support')}
               >
-                <HelpCircle />
-                <span>{t('Help & Support')}</span>
+                <span>
+                  <HelpCircle />
+                  <span>{t('Help & Support')}</span>
+                </span>
               </SidebarMenuButton>
             </Link>
           </SidebarMenuItem>
