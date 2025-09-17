@@ -110,18 +110,13 @@ function EmergencySOS() {
     return (
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button variant="destructive" className="w-full gap-2 group-data-[collapsible=icon]:w-auto group-data-[collapsible=icon]:aspect-square" disabled={isEmergency}>
+            <Button variant="destructive" size="icon" className="w-full" disabled={isEmergency}>
               {isEmergency ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  <span className="group-data-[collapsible=icon]:hidden">Contacting...</span>
-                </>
+                <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <>
-                  <Siren className="h-4 w-4" />
-                  <span className="group-data-[collapsible=icon]:hidden">Emergency SOS</span>
-                </>
+                <Siren className="h-4 w-4" />
               )}
+              <span className="sr-only">Emergency SOS</span>
             </Button>
           </AlertDialogTrigger>
           <AlertDialogContent>
