@@ -4,7 +4,7 @@ import type { RoutePlanningOutput } from '@/ai/flows/route-planning-assistance';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from '@/components/ui/card';
 import { Badge } from './ui/badge';
 import { TransportIcon } from './transport-icon';
-import { MoreHorizontal } from 'lucide-react';
+import { MoreHorizontal, Leaf } from 'lucide-react';
 import { Separator } from './ui/separator';
 import { Button } from './ui/button';
 
@@ -30,6 +30,12 @@ export function RouteResults({ results }: RouteResultsProps) {
                                         {route.overallScore}/10
                                     </Badge>
                                 </div>
+                                {route.carbonSavings && (
+                                    <Badge variant="secondary" className="flex items-center gap-2 w-fit text-green-600 border-green-200 mt-2">
+                                        <Leaf className="h-4 w-4" />
+                                        <span>Carbon Savings: {route.carbonSavings}</span>
+                                    </Badge>
+                                )}
                             </CardHeader>
                             <CardContent className="space-y-4 flex-1">
                                 <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground rounded-lg bg-muted p-4">

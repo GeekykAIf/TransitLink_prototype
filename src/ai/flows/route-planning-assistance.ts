@@ -16,8 +16,8 @@ const RoutePlanningInputSchema = z.object({
   source: z.string().describe('The starting location for the route. This could be a specific address or a phrase like "my current location" with lat/long coordinates.'),
   destination: z.string().describe('The destination location for the route.'),
   preferences: z
-    .enum(['fastest', 'cheapest', 'balanced'])
-    .describe('The user preference for route planning: fastest, cheapest, or balanced.'),
+    .enum(['fastest', 'cheapest', 'balanced', 'green'])
+    .describe('The user preference for route planning: fastest, cheapest, balanced, or green.'),
   notes: z.string().optional().describe('Any additional notes or preferences from the user to find the most suitable route.'),
 });
 export type RoutePlanningInput = z.infer<typeof RoutePlanningInputSchema>;
@@ -48,6 +48,7 @@ const RouteSuggestionSchema = z.object({
     .describe(
       'An overall score out of 10 for the route, considering cost, time, and user sentiment.'
     ),
+  carbonSavings: z.string().optional().describe('Estimated carbon savings compared to a standard car journey (e.g., "1.2 kg CO2"). Only include this for "green" routes.'),
 });
 
 // Define the schema for the route planning output, which is a list of route suggestions
@@ -69,7 +70,7 @@ const routePlanningPrompt = ai.definePrompt({
 Given a user's source, destination, preferences, and any additional notes, you will generate a list of 3-4 distinct and plausible routes. The source may be provided as coordinates, in which case you should interpret it as the user's current location.
 
 For each route, you must provide:
-1.  **A Route Name:** A short, catchy name for the route (e.g., "Speedy Metro Hop", "Budget Bus Journey").
+1.  **A Route Name:** A short, catchy name for the route (e.g., "Speedy Metro Hop", "Budget Bus Journey", "Eco-Conscious Commute").
 2.  **Route Segments:** A detailed breakdown of the journey into segments. Each segment must have:
     - \`transportType\`: The mode of transport (e.g., walk, bus, metro, taxi).
     - \`duration\`: Estimated time for the segment.
@@ -78,6 +79,7 @@ For each route, you must provide:
 3.  **Totals:** The \`totalTime\` and \`totalCost\` for the entire route.
 4.  **User Sentiment:** A brief, imagined summary of the user experience (e.g., "Praised for its scenic views, but can be crowded during peak hours.").
 5.  **An Overall Score:** A score from 1 to 10, balancing cost, time, user sentiment and any additional user notes to determine suitability.
+6.  **Carbon Savings (for 'green' preference only):** If the user selects 'green', you MUST calculate and include an estimated \`carbonSavings\` value (e.g., "1.2 kg CO2"). This should represent the CO2 saved compared to taking a car for the same distance. For other preferences, this field should be omitted.
 
 **User Input:**
 *   **Source:** {{{source}}}
@@ -93,7 +95,12 @@ For each route, you must provide:
 *   **Shuttle:** ₹40 - ₹150.
 *   **Walking/Bike Share:** Should generally have a cost of ₹0 unless it's a rental.
 
-Generate a diverse list of suggestions that reflect the user's preference and notes. For a 'balanced' preference, suggest a route that might combine a metro ride with a scenic walk. For 'cheapest', prioritize buses and walking. For 'fastest', prefer taxis and metro. If the user provides notes, heavily factor them into your suggestions. For example, if they mention "stroller access", avoid routes with many stairs. Ensure the generated data, especially the cost, is realistic and aligns with the provided guidelines. Make the journey sound appealing!`,
+Generate a diverse list of suggestions that reflect the user's preference and notes.
+- For 'balanced', suggest a route that might combine a metro ride with a scenic walk.
+- For 'cheapest', prioritize buses and walking.
+- For 'fastest', prefer taxis and metro.
+- For 'green', heavily prioritize walking, bike sharing, and public transport (bus, metro) over taxis or autos. The routes should be designed to be environmentally friendly.
+If the user provides notes, heavily factor them into your suggestions. For example, if they mention "stroller access", avoid routes with many stairs. Ensure the generated data, especially the cost, is realistic and aligns with the provided guidelines. Make the journey sound appealing!`,
   config: {
     safetySettings: [
       {
@@ -117,7 +124,7 @@ const routePlanningFlow = ai.defineFlow(
   },
   async input => {
     // Call the route planning prompt with the input
-    const {output} = await routePlanningPrompt(input);
+    const {output} = await routePlanningFlow(input);
     // Return the route suggestions
     return output!;
   }

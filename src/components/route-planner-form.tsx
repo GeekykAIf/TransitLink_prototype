@@ -37,7 +37,7 @@ import { Badge } from './ui/badge';
 const formSchema = z.object({
   source: z.string().min(3, { message: 'Source must be at least 3 characters.' }),
   destination: z.string().min(3, { message: 'Destination must be at least 3 characters.' }),
-  preferences: z.enum(['fastest', 'cheapest', 'balanced']),
+  preferences: z.enum(['fastest', 'cheapest', 'balanced', 'green']),
   notes: z.string().optional(),
 });
 
@@ -213,6 +213,7 @@ function RoutePlannerFormComponent() {
                           <SelectItem value="balanced">Balanced</SelectItem>
                           <SelectItem value="fastest">Fastest</SelectItem>
                           <SelectItem value="cheapest">Cheapest</SelectItem>
+                          <SelectItem value="green">Eco-Friendly</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
