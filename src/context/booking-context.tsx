@@ -7,6 +7,7 @@ import type { RouteSuggestion } from '@/ai/flows/route-planning-assistance';
 interface BookingContextType {
   bookings: RouteSuggestion[];
   addBooking: (booking: RouteSuggestion) => void;
+  removeBooking: (bookingIndex: number) => void;
 }
 
 const BookingContext = createContext<BookingContextType | undefined>(undefined);
@@ -33,7 +34,11 @@ export const BookingProvider = ({ children }: { children: ReactNode }) => {
     setBookings((prevBookings) => [...prevBookings, booking]);
   };
 
-  const value = { bookings, addBooking };
+  const removeBooking = (bookingIndex: number) => {
+    setBookings((prevBookings) => prevBookings.filter((_, index) => index !== bookingIndex));
+  };
+
+  const value = { bookings, addBooking, removeBooking };
 
   return (
       <BookingContext.Provider value={value}>

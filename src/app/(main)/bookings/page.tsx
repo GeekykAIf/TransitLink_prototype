@@ -2,16 +2,30 @@
 'use client';
 
 import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardDescription } from '@/components/ui/card';
-import { Ticket, Leaf, Clock, Wallet } from 'lucide-react';
+import { Ticket, Leaf, Clock, Wallet, Trash2 } from 'lucide-react';
 import { useBooking } from '@/context/booking-context';
 import { Badge } from '@/components/ui/badge';
 import { TransportIcon } from '@/components/transport-icon';
 import { Separator } from '@/components/ui/separator';
 import ClientOnly from '@/components/client-only';
+import { Button } from '@/components/ui/button';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import { useToast } from '@/hooks/use-toast';
 
 
 function BookingsList() {
-  const { bookings } = useBooking();
+  const { bookings, removeBooking } = useBooking();
+  const { toast } = useToast();
 
   if (bookings.length === 0) {
     return (
@@ -22,6 +36,14 @@ function BookingsList() {
       </div>
     );
   }
+  
+  const handleCancelBooking = (index: number, routeName: string) => {
+    removeBooking(index);
+    toast({
+        title: "Booking Cancelled",
+        description: `Your booking for "${routeName}" has been cancelled.`,
+    });
+  };
 
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -84,8 +106,30 @@ function BookingsList() {
                         </div>
                     </div>
                 </CardContent>
-                 <CardFooter>
+                 <CardFooter className="flex items-center justify-between gap-2">
                     <p className="text-xs text-muted-foreground">Booked on {new Date().toLocaleDateString()}</p>
+                     <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button variant="destructive" size="sm">
+                          <Trash2 className="mr-2 h-4 w-4" />
+                          Cancel
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            This action cannot be undone. This will permanently cancel your booking for "{route.routeName}".
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Go Back</AlertDialogCancel>
+                          <AlertDialogAction onClick={() => handleCancelBooking(index, route.routeName)}>
+                            Yes, Cancel Booking
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
                 </CardFooter>
             </Card>
         ))}
