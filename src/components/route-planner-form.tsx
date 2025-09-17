@@ -28,12 +28,11 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Loader2, ArrowRight, LocateFixed, MoreHorizontal, Sparkles } from 'lucide-react';
-import { TransportIcon } from './transport-icon';
-import { Badge } from './ui/badge';
 import { useToast } from '@/hooks/use-toast';
-import { Separator } from './ui/separator';
 import { CardDescription } from './ui/card';
 import { Textarea } from './ui/textarea';
+import { RouteResults } from './route-results';
+import { Badge } from './ui/badge';
 
 const formSchema = z.object({
   source: z.string().min(3, { message: 'Source must be at least 3 characters.' }),
@@ -249,83 +248,7 @@ function RoutePlannerFormComponent() {
             </div>
         </div>
       )}
-      {results && (
-        <div className="space-y-6">
-          <h2 className="text-3xl font-bold tracking-tight">Suggested Routes</h2>
-          {results.length > 0 ? (
-            <div className="grid gap-6 lg:grid-cols-2">
-                {results.map((route, index) => (
-                <Card key={index} className="flex flex-col">
-                    <CardHeader>
-                        <div className="flex justify-between items-start">
-                            <div>
-                                <CardTitle>{route.routeName}</CardTitle>
-                                <CardDescription>{route.userSentimentSummary}</CardDescription>
-                            </div>
-                             <Badge variant={route.overallScore > 7 ? 'default' : route.overallScore > 4 ? 'secondary' : 'destructive'} className="text-base">
-                                {route.overallScore}/10
-                            </Badge>
-                        </div>
-                    </CardHeader>
-                    <CardContent className="space-y-4 flex-1">
-                        <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground rounded-lg bg-muted p-4">
-                            {route.segments.map((segment, i) => (
-                                <React.Fragment key={i}>
-                                    <div className="flex flex-col items-center gap-1.5 text-center w-20">
-                                        <TransportIcon transportType={segment.transportType} className="h-7 w-7 text-primary" />
-                                        <span className="text-xs font-semibold uppercase">{segment.transportType}</span>
-                                        <span className="text-xs">{segment.duration}</span>
-                                    </div>
-                                    {i < route.segments.length - 1 && <MoreHorizontal className="h-5 w-5 text-muted-foreground/50" />}
-                                </React.Fragment>
-                            ))}
-                        </div>
-
-                        <Separator />
-
-                        <div className="space-y-3">
-                            {route.segments.map((segment, i) => (
-                            <div key={i} className="flex items-center gap-4 text-sm">
-                                <TransportIcon transportType={segment.transportType} className="h-5 w-5 text-muted-foreground" />
-                                <div className="flex-1">
-                                    <p className="font-semibold">{segment.details}</p>
-                                </div>
-                                <p className="text-muted-foreground whitespace-nowrap">
-                                     {segment.cost.toFixed(2)} &#8377;
-                                </p>
-                            </div>
-                            ))}
-                        </div>
-
-                        <Separator />
-
-                        <div className="flex items-center justify-between font-semibold">
-                            <div className="text-center">
-                                <p className="text-muted-foreground text-xs">Total Time</p>
-                                <p className="text-lg">{route.totalTime}</p>
-                            </div>
-                            <div className="text-center">
-                                <p className="text-muted-foreground text-xs">Total Cost</p>
-                                <p className="text-lg">{route.totalCost.toFixed(2)} &#8377;</p>
-                            </div>
-                        </div>
-                    </CardContent>
-                    <CardFooter>
-                        <Button className="w-full" size="lg">Book Now</Button>
-                    </CardFooter>
-                </Card>
-                ))}
-            </div>
-          ) : (
-             <div className="flex items-center justify-center rounded-lg border-2 border-dashed p-24 text-center">
-                <div className="flex flex-col items-center gap-4 text-muted-foreground">
-                    <h3 className="text-xl font-semibold">No Routes Found</h3>
-                    <p className="max-w-sm">We couldn't find any routes based on your criteria. Please try different locations or adjust your preferences.</p>
-                </div>
-            </div>
-          )}
-        </div>
-      )}
+      {results && <RouteResults results={results} />}
     </div>
   );
 }
