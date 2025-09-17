@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import React, { createContext, useContext, useState, ReactNode, useEffect } from 'react';
@@ -29,6 +30,7 @@ const protectedRoutes = [
     '/support',
     '/tickets',
     '/tracking',
+    '/carbon',
 ];
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {

@@ -31,6 +31,7 @@ import {
   Waypoints,
   User,
   Settings,
+  Leaf,
 } from 'lucide-react';
 import {
   AlertDialog,
@@ -59,6 +60,7 @@ const menuItems = [
   { href: '/logistics', label: 'Logistics', icon: Package },
   { href: '/explore', label: 'Explore Places', icon: Compass },
   { href: '/tracking', label: 'Live Tracking', icon: Waypoints },
+  { href: '/carbon', label: 'Carbon Footprint', icon: Leaf },
 ];
 
 const languageNames: { [key: string]: string } = {
