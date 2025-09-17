@@ -124,7 +124,7 @@ const routePlanningFlow = ai.defineFlow(
   },
   async input => {
     // Call the route planning prompt with the input
-    const {output} = await routePlanningFlow(input);
+    const {output} = await routePlanningPrompt(input);
     // Return the route suggestions
     return output!;
   }
