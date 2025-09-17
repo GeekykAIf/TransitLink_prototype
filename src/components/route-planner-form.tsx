@@ -35,6 +35,7 @@ import { RouteResults } from './route-results';
 import { Badge } from './ui/badge';
 import { Switch } from './ui/switch';
 import { Label } from './ui/label';
+import { reverseGeocode } from '@/lib/actions/reverse-geocode';
 
 const formSchema = z.object({
   source: z.string().min(3, { message: 'Source must be at least 3 characters.' }),
@@ -78,6 +79,7 @@ function RoutePlannerFormComponent() {
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<RoutePlanningOutput | null>(null);
   const [isAiPowered, setIsAiPowered] = useState(true);
+  const [isLocating, setIsLocating] = useState(false);
   const { toast } = useToast();
   const searchParams = useSearchParams();
 
@@ -100,15 +102,34 @@ function RoutePlannerFormComponent() {
 
 
   const handleUseMyLocation = () => {
+    setIsLocating(true);
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
-        (position) => {
+        async (position) => {
           const { latitude, longitude } = position.coords;
-          form.setValue('source', `My current location (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`);
-          toast({
-            title: 'Location Set',
-            description: 'Your current location has been set as the source.',
-          });
+           try {
+            toast({
+              title: 'Finding your location...',
+              description: 'Converting coordinates to a location name.',
+            });
+            const locationName = await reverseGeocode({ latitude, longitude });
+            form.setValue('source', locationName);
+            toast({
+              title: 'Location Set!',
+              description: `Your location has been set to: ${locationName}`,
+            });
+          } catch (error) {
+            console.error("Reverse geocoding error: ", error);
+            // Fallback to coordinates if API fails
+            form.setValue('source', `My current location (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`);
+            toast({
+              variant: 'destructive',
+              title: 'Could not get location name',
+              description: 'Using coordinates instead.',
+            });
+          } finally {
+            setIsLocating(false);
+          }
         },
         (error) => {
           console.error("Error getting location: ", error);
@@ -117,6 +138,7 @@ function RoutePlannerFormComponent() {
             title: 'Location Error',
             description: 'Could not access your location. Please ensure you have granted permission.',
           });
+          setIsLocating(false);
         }
       );
     } else {
@@ -125,6 +147,7 @@ function RoutePlannerFormComponent() {
         title: 'Unsupported',
         description: 'Geolocation is not supported by your browser.',
       });
+      setIsLocating(false);
     }
   };
 
@@ -205,8 +228,9 @@ function RoutePlannerFormComponent() {
                           size="icon"
                           onClick={handleUseMyLocation}
                           aria-label="Use my location"
+                          disabled={isLocating}
                         >
-                          <LocateFixed />
+                          {isLocating ? <Loader2 className="animate-spin" /> : <LocateFixed />}
                         </Button>
                       </div>
                       <FormMessage />
@@ -316,5 +340,3 @@ export function RoutePlannerForm() {
     </React.Suspense>
   );
 }
-
-    
