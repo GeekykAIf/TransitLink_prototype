@@ -1,18 +1,33 @@
 
+'use client';
+
 import * as React from 'react';
-import type { RoutePlanningOutput } from '@/ai/flows/route-planning-assistance';
+import type { RoutePlanningOutput, RouteSuggestion } from '@/ai/flows/route-planning-assistance';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from '@/components/ui/card';
 import { Badge } from './ui/badge';
 import { TransportIcon } from './transport-icon';
 import { Leaf, Clock, Wallet } from 'lucide-react';
 import { Button } from './ui/button';
 import { Separator } from './ui/separator';
+import { useBooking } from '@/context/booking-context';
+import { useToast } from '@/hooks/use-toast';
 
 interface RouteResultsProps {
     results: RoutePlanningOutput;
 }
 
 export function RouteResults({ results }: RouteResultsProps) {
+    const { addBooking } = useBooking();
+    const { toast } = useToast();
+
+    const handleBookNow = (route: RouteSuggestion) => {
+        addBooking(route);
+        toast({
+            title: 'Booking Successful!',
+            description: `Route "${route.routeName}" has been added to your bookings.`,
+        });
+    };
+
     return (
         <div className="space-y-6">
             <h2 className="text-3xl font-bold tracking-tight">Suggested Routes</h2>
@@ -78,7 +93,7 @@ export function RouteResults({ results }: RouteResultsProps) {
                                 </div>
                             </CardContent>
                             <CardFooter>
-                                <Button className="w-full" size="lg">Book Now</Button>
+                                <Button className="w-full" size="lg" onClick={() => handleBookNow(route)}>Book Now</Button>
                             </CardFooter>
                         </Card>
                     ))}

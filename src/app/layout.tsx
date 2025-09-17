@@ -6,6 +6,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
 import { LanguageProvider } from '@/context/language-context';
 import { AuthProvider } from '@/context/auth-context';
+import { BookingProvider } from '@/context/booking-context';
 
 const ptSans = PT_Sans({
   subsets: ['latin'],
@@ -36,8 +37,10 @@ export default function RootLayout({
         >
           <LanguageProvider>
             <AuthProvider>
-              {children}
-              <Toaster />
+              <BookingProvider>
+                {children}
+                <Toaster />
+              </BookingProvider>
             </AuthProvider>
           </LanguageProvider>
         </ThemeProvider>
