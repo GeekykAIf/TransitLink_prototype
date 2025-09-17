@@ -88,7 +88,7 @@ For each route, you must provide:
 *   **Notes:** {{{notes}}}
 
 **Available Transport Methods & Realistic Cost Guidelines (in Rupees):**
-*   **Local Train:** 5 - 15 for short to medium distances within a city.
+*   **Local Train:** 5 - 15 for short to medium distances within a city. **For example, a journey like Ballygunge to Sealdah is 5 Rupees.**
 *   **Bus:** 10 - 50 per segment.
 *   **Metro/Train:** 20 - 60 per segment for longer metro lines.
 *   **Taxi:** 100 - 500 depending on distance and time.
