@@ -18,15 +18,16 @@ function PopularDestinations() {
     <div>
       <h2 className="text-2xl font-bold mb-4">Popular Destinations</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {PlaceHolderImages.map((place) => (
+        {PlaceHolderImages.map((place, index) => (
           <Card key={place.id} className="overflow-hidden">
             <CardContent className="p-0">
               <div className="relative h-48 w-full">
                 <Image
-                  src={place.imageUrl}
+                  src={`https://picsum.photos/seed/${place.id}/${600}/${400}`}
                   alt={place.description}
-                  fill
-                  style={{ objectFit: 'cover' }}
+                  width={600}
+                  height={400}
+                  className="object-cover w-full h-full"
                   data-ai-hint={place.imageHint}
                 />
               </div>
@@ -65,10 +66,6 @@ export default function ExplorePage() {
           try {
             const result = await getPlaceSuggestions({ latitude, longitude });
             setSuggestions(result);
-            toast({
-              title: 'Suggestions Loaded',
-              description: 'Here are some places near you.',
-            });
           } catch (error) {
             console.error('Failed to get suggestions:', error);
             toast({
