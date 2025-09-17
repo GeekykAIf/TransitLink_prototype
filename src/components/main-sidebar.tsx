@@ -2,7 +2,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -110,7 +110,7 @@ function EmergencySOS() {
     return (
         <AlertDialog>
           <AlertDialogTrigger asChild>
-            <Button variant="destructive" size="icon" className="w-full" disabled={isEmergency}>
+            <Button variant="destructive" size="icon" disabled={isEmergency}>
               {isEmergency ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
@@ -156,7 +156,7 @@ export function MainSidebar() {
       <SidebarContent>
         <SidebarMenu>
           {menuItems.map((item) => (
-             <SidebarMenuItem key={item.label} asChild>
+             <SidebarMenuItem asChild key={item.label}>
                 <Link href={item.href} onClick={handleLinkClick}>
                     <SidebarMenuButton
                     isActive={pathname === item.href}
@@ -219,13 +219,11 @@ export function MainSidebar() {
       </SidebarContent>
       <SidebarSeparator />
       <SidebarFooter className="flex flex-col gap-2 p-2">
-        <div className="flex w-full items-center justify-center gap-1 group-data-[collapsible=icon]:flex-col">
-            <div className="w-full group-data-[collapsible=icon]:w-auto">
-              <EmergencySOS />
-            </div>
+        <div className="flex w-full items-center justify-center gap-1">
+            <EmergencySOS />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                 <Button variant="ghost" size="icon" aria-label={t('Language')} className="w-full group-data-[collapsible=icon]:w-auto">
+                 <Button variant="secondary" size="icon" aria-label={t('Language')}>
                     <Languages />
                   </Button>
               </DropdownMenuTrigger>
@@ -243,9 +241,7 @@ export function MainSidebar() {
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
-            <div className="w-full group-data-[collapsible=icon]:w-auto">
-              <ThemeToggle />
-            </div>
+            <ThemeToggle />
         </div>
       </SidebarFooter>
     </Sidebar>
