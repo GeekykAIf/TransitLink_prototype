@@ -7,6 +7,7 @@ import { MapPin, Share2, Loader2, Copy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 export default function LocationPage() {
   const [location, setLocation] = useState<{ latitude: number; longitude: number } | null>(null);
@@ -80,7 +81,7 @@ export default function LocationPage() {
             </div>
         ) : location ? (
             <div className="space-y-4">
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Card>
                         <CardHeader className="pb-2">
                             <CardDescription>Latitude</CardDescription>

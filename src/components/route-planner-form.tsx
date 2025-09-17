@@ -275,7 +275,7 @@ function RoutePlannerFormComponent() {
                   control={form.control}
                   name="preferences"
                   render={({ field }) => (
-                    <FormItem>
+                    <FormItem className="md:col-span-1">
                       <FormLabel>Route Preference</FormLabel>
                       <Select
                         onValueChange={field.onChange}
