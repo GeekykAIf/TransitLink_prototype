@@ -2,7 +2,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -69,7 +69,7 @@ const languageNames: { [key: string]: string } = {
   ar: "Arabic",
 };
 
-function EmergencySOS() {
+function EmergencySOSButton() {
     const [isEmergency, setIsEmergency] = useState(false);
     const { toast } = useToast();
 
@@ -133,6 +133,14 @@ function EmergencySOS() {
           </AlertDialogContent>
         </AlertDialog>
     )
+}
+
+function EmergencySOS() {
+  return (
+    <ClientOnly>
+      <EmergencySOSButton />
+    </ClientOnly>
+  );
 }
 
 export function MainSidebar() {
@@ -219,11 +227,11 @@ export function MainSidebar() {
       </SidebarContent>
       <SidebarSeparator />
       <SidebarFooter className="flex flex-col gap-2 p-2">
-        <div className="flex w-full items-center justify-center gap-1">
+        <div className="flex w-full items-center justify-center gap-2">
             <EmergencySOS />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                 <Button variant="secondary" size="icon" aria-label={t('Language')}>
+                 <Button variant="secondary" size="icon" aria-label={t('Language')} className="bg-green-100 text-green-800 hover:bg-green-200 dark:bg-green-900/70 dark:text-green-300 dark:hover:bg-green-900">
                     <Languages />
                   </Button>
               </DropdownMenuTrigger>
@@ -246,4 +254,19 @@ export function MainSidebar() {
       </SidebarFooter>
     </Sidebar>
   );
+}
+
+// ClientOnly wrapper to prevent hydration errors with components that rely on browser APIs.
+function ClientOnly({ children }: { children: ReactNode }) {
+  const [hasMounted, setHasMounted] = useState(false);
+  
+  React.useEffect(() => {
+    setHasMounted(true);
+  }, []);
+  
+  if (!hasMounted) {
+    return null;
+  }
+  
+  return <>{children}</>;
 }
