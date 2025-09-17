@@ -21,6 +21,7 @@ const translations = {
     "Profile": "Profile",
     "Settings": "Settings",
     "Carbon Footprint": "Carbon Footprint",
+    "Share Location": "Share Location",
   },
   es: {
     "Route Planner": "Planificador de Rutas",
@@ -42,6 +43,7 @@ const translations = {
     "Profile": "Perfil",
     "Settings": "Configuración",
     "Carbon Footprint": "Huella de Carbono",
+    "Share Location": "Compartir Ubicación",
   },
   bn: {
     "Route Planner": "রুট পরিকল্পনাকারী",
@@ -63,6 +65,7 @@ const translations = {
     "Profile": "প্রোফাইল",
     "Settings": "সেটিংস",
     "Carbon Footprint": "কার্বন ফুটপ্রিন্ট",
+    "Share Location": "অবস্থান শেয়ার করুন",
   },
   hi: {
     "Route Planner": "मार्ग योजनाकार",
@@ -84,6 +87,7 @@ const translations = {
     "Profile": "प्रोफ़ाइल",
     "Settings": "सेटिंग्स",
     "Carbon Footprint": "कार्बन पदचिह्न",
+    "Share Location": "स्थान साझा करें",
   },
   zh: {
     "Route Planner": "路线规划",
@@ -105,6 +109,7 @@ const translations = {
     "Profile": "个人资料",
     "Settings": "设置",
     "Carbon Footprint": "碳足迹",
+    "Share Location": "分享位置",
   },
   ar: {
     "Route Planner": "مخطط الطريق",
@@ -126,6 +131,7 @@ const translations = {
     "Profile": "الملف الشخصي",
     "Settings": "الإعدادات",
     "Carbon Footprint": "البصمة الكربونية",
+    "Share Location": "مشاركة الموقع",
   },
 };
 

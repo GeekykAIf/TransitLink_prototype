@@ -32,6 +32,7 @@ import {
   User,
   Settings,
   Leaf,
+  Share2,
 } from 'lucide-react';
 import {
   AlertDialog,
@@ -61,6 +62,7 @@ const menuItems = [
   { href: '/explore', label: 'Explore Places', icon: Compass },
   { href: '/tracking', label: 'Live Tracking', icon: Waypoints },
   { href: '/carbon', label: 'Carbon Footprint', icon: Leaf },
+  { href: '/location', label: 'Share Location', icon: Share2 },
 ];
 
 const languageNames: { [key: string]: string } = {
@@ -137,6 +139,22 @@ function EmergencySOSButton() {
         </AlertDialog>
     )
 }
+
+// ClientOnly wrapper to prevent hydration errors with components that rely on browser APIs.
+function ClientOnly({ children }: { children: ReactNode }) {
+  const [hasMounted, setHasMounted] = useState(false);
+  
+  React.useEffect(() => {
+    setHasMounted(true);
+  }, []);
+  
+  if (!hasMounted) {
+    return null;
+  }
+  
+  return <>{children}</>;
+}
+
 
 function EmergencySOS() {
   return (
@@ -259,17 +277,3 @@ export function MainSidebar() {
   );
 }
 
-// ClientOnly wrapper to prevent hydration errors with components that rely on browser APIs.
-function ClientOnly({ children }: { children: ReactNode }) {
-  const [hasMounted, setHasMounted] = useState(false);
-  
-  React.useEffect(() => {
-    setHasMounted(true);
-  }, []);
-  
-  if (!hasMounted) {
-    return null;
-  }
-  
-  return <>{children}</>;
-}

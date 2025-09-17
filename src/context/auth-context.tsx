@@ -31,6 +31,7 @@ const protectedRoutes = [
     '/tickets',
     '/tracking',
     '/carbon',
+    '/location',
 ];
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
