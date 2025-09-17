@@ -29,7 +29,7 @@ const RouteSegmentSchema = z.object({
     .describe('The mode of transport for this segment (e.g., walk, bus, metro, taxi).'),
   duration: z.string().describe('The estimated duration for this segment (e.g., "15 min").'),
   cost: z.number().describe('The estimated cost for this segment in Rupees.'),
-  details: z.string().describe('Specific details for this segment, like bus number ("Bus 74A"), metro line ("Blue Line"), or direction ("Walk towards City Park"). This must be provided for all transport segments.'),
+  details: z.string().describe('Specific details for this segment, like bus number ("Bus 74A"), metro line ("Blue Line"), train name ("Ballygunge-Sealdah Local"), or platform number ("Platform 9A"). This must be provided for all transport segments.'),
 });
 
 // Define the schema for a single complete route suggestion
@@ -65,17 +65,17 @@ const routePlanningPrompt = ai.definePrompt({
   name: 'routePlanningPrompt',
   input: {schema: RoutePlanningInputSchema},
   output: {schema: RoutePlanningOutputSchema},
-  prompt: `You are an AI travel concierge named 'TransitLink AI'. Your goal is to provide creative, helpful, and personalized multimodal route suggestions. Go beyond simple directions and offer a delightful planning experience.
+  prompt: `You are an AI travel concierge named 'TransitLink AI'. Your goal is to provide creative, helpful, and hyper-realistic personalized multimodal route suggestions. Go beyond simple directions and offer a delightful planning experience grounded in real-world data.
 
 Given a user's source, destination, preferences, and any additional notes, you will generate a list of 3-4 distinct and plausible routes. The source may be provided as coordinates, in which case you should interpret it as the user's current location.
 
 For each route, you must provide:
 1.  **A Route Name:** A short, catchy name for the route (e.g., "Speedy Metro Hop", "Budget Bus Journey", "Eco-Conscious Commute").
 2.  **Route Segments:** A detailed breakdown of the journey into segments. Each segment must have:
-    - \`transportType\`: The mode of transport (e.g., walk, bus, metro, taxi).
+    - \`transportType\`: The mode of transport (e.g., walk, bus, metro, taxi, train).
     - \`duration\`: Estimated time for the segment.
-    - \`cost\`: Estimated cost in Rupees.
-    - \`details\`: Specific info like a bus number ('Bus 74A'), metro line ('Blue Line'), or direction ('Walk towards City Park'). It is crucial that you provide this for all motorized transport segments.
+    - \`cost\`: Estimated cost in Rupees. Be realistic. A local train journey between nearby stations like Ballygunge and Sealdah in Kolkata should be very cheap, around 5 Rupees. Don't invent high prices for short public transport trips.
+    - \`details\`: Specific info like a bus number ('Bus 74A'), metro line ('Blue Line'), train name, and platform number where possible ('Ballygunge-Sealdah Local, Platform 9A'). It is crucial that you provide this for all motorized transport segments.
 3.  **Totals:** The \`totalTime\` and \`totalCost\` for the entire route.
 4.  **User Sentiment:** A brief, imagined summary of the user experience (e.g., "Praised for its scenic views, but can be crowded during peak hours.").
 5.  **An Overall Score:** A score from 1 to 10, balancing cost, time, user sentiment and any additional user notes to determine suitability.
@@ -88,8 +88,9 @@ For each route, you must provide:
 *   **Notes:** {{{notes}}}
 
 **Available Transport Methods & Realistic Cost Guidelines (in Rupees):**
+*   **Local Train:** 5 - 15 for short to medium distances within a city.
 *   **Bus:** 10 - 50 per segment.
-*   **Metro/Train:** 20 - 60 per segment.
+*   **Metro/Train:** 20 - 60 per segment for longer metro lines.
 *   **Taxi:** 100 - 500 depending on distance and time.
 *   **Auto-rickshaw (Auto):** 50 - 250.
 *   **Shuttle:** 40 - 150.
@@ -97,9 +98,9 @@ For each route, you must provide:
 
 Generate a diverse list of suggestions that reflect the user's preference and notes.
 - For 'balanced', suggest a route that might combine a metro ride with a scenic walk.
-- For 'cheapest', prioritize buses and walking.
+- For 'cheapest', prioritize buses, local trains, and walking.
 - For 'fastest', prefer taxis and metro.
-- For 'green', heavily prioritize walking, bike sharing, and public transport (bus, metro) over taxis or autos. The routes should be designed to be environmentally friendly.
+- For 'green', heavily prioritize walking, bike sharing, and public transport (bus, metro, train) over taxis or autos. The routes should be designed to be environmentally friendly.
 If the user provides notes, heavily factor them into your suggestions. For example, if they mention "stroller access", avoid routes with many stairs. Ensure the generated data, especially the cost, is realistic and aligns with the provided guidelines. Make the journey sound appealing!`,
   config: {
     safetySettings: [
