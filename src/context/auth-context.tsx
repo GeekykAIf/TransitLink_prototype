@@ -18,6 +18,19 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+const protectedRoutes = [
+    '/',
+    '/bookings',
+    '/explore',
+    '/logistics',
+    '/notifications',
+    '/profile',
+    '/settings',
+    '/support',
+    '/tickets',
+    '/tracking',
+];
+
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -25,13 +38,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname();
 
   useEffect(() => {
-    // Mock checking for a logged-in user
     const storedUser = localStorage.getItem('user');
+    const isProtectedRoute = protectedRoutes.includes(pathname);
+
     if (storedUser) {
       setUser(JSON.parse(storedUser));
+    } else if (isProtectedRoute) {
+        router.push('/login');
     }
     setLoading(false);
-  }, []);
+  }, [pathname, router]);
 
   const login = (email: string) => {
     const mockUser = { name: 'Demo User', email };
