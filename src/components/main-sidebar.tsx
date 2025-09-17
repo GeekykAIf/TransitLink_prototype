@@ -224,8 +224,10 @@ export function MainSidebar() {
       </SidebarContent>
       <SidebarSeparator />
       <SidebarFooter className="flex flex-col gap-2 p-2">
-        <EmergencySOS />
         <div className="flex w-full items-center justify-center gap-1 group-data-[collapsible=icon]:flex-col">
+            <div className="w-full group-data-[collapsible=icon]:w-auto">
+              <EmergencySOS />
+            </div>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                  <Button variant="ghost" size="icon" aria-label={t('Language')} className="w-full group-data-[collapsible=icon]:w-auto">
