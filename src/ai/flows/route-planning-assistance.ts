@@ -105,6 +105,7 @@ Generate a diverse list of suggestions that reflect the user's preference and no
 - For 'green', heavily prioritize walking, bike sharing, and public transport (bus, metro, train) over taxis or autos. The routes should be designed to be environmentally friendly.
 If the user provides notes, heavily factor them into your suggestions. For example, if they mention "stroller access", avoid routes with many stairs. Ensure the generated data, especially the cost, is realistic and aligns with the provided guidelines. Make the journey sound appealing!`,
   config: {
+    temperature: 0.2,
     safetySettings: [
       {
         category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
