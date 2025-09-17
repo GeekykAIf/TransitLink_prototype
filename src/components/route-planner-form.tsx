@@ -26,13 +26,15 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
-import { Loader2, ArrowRight, LocateFixed, MoreHorizontal, Sparkles } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Loader2, ArrowRight, LocateFixed, Sparkles } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { CardDescription } from './ui/card';
 import { Textarea } from './ui/textarea';
 import { RouteResults } from './route-results';
 import { Badge } from './ui/badge';
+import { Switch } from './ui/switch';
+import { Label } from './ui/label';
 
 const formSchema = z.object({
   source: z.string().min(3, { message: 'Source must be at least 3 characters.' }),
@@ -43,9 +45,39 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
+// Mock data for when AI is turned off
+const getMockRoutes = (): RoutePlanningOutput => ([
+    {
+        routeName: "The Classic Commute",
+        segments: [
+            { transportType: 'Walk', duration: '5 min', cost: 0, details: 'Walk to Main Street Bus Stop' },
+            { transportType: 'Bus', duration: '20 min', cost: 25, details: 'Bus 101 towards Downtown' },
+            { transportType: 'Walk', duration: '7 min', cost: 0, details: 'Walk to Destination' }
+        ],
+        totalTime: '32 min',
+        totalCost: 25,
+        userSentimentSummary: "A reliable and affordable option for daily travel. Can be crowded during peak hours.",
+        overallScore: 8
+    },
+    {
+        routeName: "Metro Speeder",
+        segments: [
+            { transportType: 'Walk', duration: '10 min', cost: 0, details: 'Walk to Central Metro Station' },
+            { transportType: 'Metro', duration: '12 min', cost: 40, details: 'Blue Line, 3 stops' },
+            { transportType: 'Walk', duration: '5 min', cost: 0, details: 'Walk to Destination' }
+        ],
+        totalTime: '27 min',
+        totalCost: 40,
+        userSentimentSummary: "Fast and efficient, avoiding all road traffic. Great for rush hour.",
+        overallScore: 9
+    }
+]);
+
+
 function RoutePlannerFormComponent() {
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<RoutePlanningOutput | null>(null);
+  const [isAiPowered, setIsAiPowered] = useState(true);
   const { toast } = useToast();
   const searchParams = useSearchParams();
 
@@ -100,18 +132,31 @@ function RoutePlannerFormComponent() {
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
     setLoading(true);
     setResults(null);
-    try {
-      const suggestions = await getRouteSuggestions(data);
-      setResults(suggestions);
-    } catch (error) {
-      console.error('Failed to get route suggestions:', error);
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'Could not fetch route suggestions. Please try again.',
-      });
-    } finally {
-      setLoading(false);
+    
+    if (isAiPowered) {
+        try {
+            const suggestions = await getRouteSuggestions(data);
+            setResults(suggestions);
+        } catch (error) {
+            console.error('Failed to get route suggestions:', error);
+            toast({
+                variant: 'destructive',
+                title: 'Error',
+                description: 'Could not fetch route suggestions. Please try again.',
+            });
+        } finally {
+            setLoading(false);
+        }
+    } else {
+        // Use mock data for a superfast experience
+        setTimeout(() => {
+            setResults(getMockRoutes());
+            setLoading(false);
+             toast({
+                title: 'Routes Loaded Instantly',
+                description: 'Using pre-defined routes for speed. Turn on AI for personalized plans.',
+            });
+        }, 500); // Simulate a short delay
     }
   };
 
@@ -123,13 +168,21 @@ function RoutePlannerFormComponent() {
             <div>
               <CardTitle>Plan Your Journey</CardTitle>
               <CardDescription>
-                Let our AI find the best routes for your travel needs.
+                Find the best routes for your travel needs.
               </CardDescription>
             </div>
-            <Badge variant="outline" className="flex items-center gap-2 border-primary/50 text-primary">
-              <Sparkles className="h-4 w-4" />
-              <span>AI Powered</span>
-            </Badge>
+            <div className="flex items-center space-x-4">
+                {isAiPowered && (
+                    <Badge variant="outline" className="flex items-center gap-2 border-primary/50 text-primary">
+                        <Sparkles className="h-4 w-4" />
+                        <span>AI Powered</span>
+                    </Badge>
+                )}
+                 <div className="flex items-center space-x-2">
+                    <Switch id="ai-power-switch" checked={isAiPowered} onCheckedChange={setIsAiPowered} />
+                    <Label htmlFor="ai-power-switch">AI</Label>
+                </div>
+            </div>
           </div>
         </CardHeader>
         <CardContent>
@@ -244,8 +297,10 @@ function RoutePlannerFormComponent() {
         <div className="flex items-center justify-center rounded-lg border-2 border-dashed p-24 text-center">
             <div className="flex flex-col items-center gap-4 text-muted-foreground">
                 <Loader2 className="h-10 w-10 animate-spin text-primary" />
-                <p className="text-lg font-medium">Finding the best routes for you...</p>
-                <p className="text-sm">Our AI is analyzing paths, traffic, and your preferences.</p>
+                <p className="text-lg font-medium">
+                  {isAiPowered ? "Finding the best routes for you..." : "Loading routes..."}
+                </p>
+                {isAiPowered && <p className="text-sm">Our AI is analyzing paths, traffic, and your preferences.</p>}
             </div>
         </div>
       )}
@@ -261,3 +316,5 @@ export function RoutePlannerForm() {
     </React.Suspense>
   );
 }
+
+    
