@@ -35,7 +35,7 @@ const reverseGeocodePrompt = ai.definePrompt({
   name: 'reverseGeocodePrompt',
   input: { schema: ReverseGeocodeInputSchema },
   output: { schema: ReverseGeocodeOutputSchema },
-  prompt: `You are a reverse geocoding service. Based on the provided latitude and longitude, determine the most specific, human-readable location name possible. This could be a street address, a notable landmark, a neighborhood, or a city. Provide a concise name.
+  prompt: `You are a reverse geocoding service. Your task is to convert geographic coordinates into the most specific, human-readable address or place name possible. Prioritize providing a neighborhood, street, or landmark over a general city name. For example, if the coordinates are in Ballygunge, return "Ballygunge", not just "Kolkata". Provide a concise name.
 
 Latitude: {{{latitude}}}
 Longitude: {{{longitude}}}
