@@ -14,7 +14,7 @@ import {z} from 'genkit';
 // Define the schema for the route planning input
 const RoutePlanningInputSchema = z.object({
   source: z.string().describe('The starting location for the route. This could be a specific address or a phrase like "my current location" with lat/long coordinates.'),
-  destination: z.string().describe('The destination location for the route.'),
+  destinations: z.array(z.string()).describe('An array of destination locations for the route.'),
   preferences: z
     .enum(['fastest', 'cheapest', 'balanced', 'green'])
     .describe('The user preference for route planning: fastest, cheapest, balanced, or green.'),
@@ -69,7 +69,7 @@ const routePlanningPrompt = ai.definePrompt({
 
 **Crucial Rule: Do NOT invent transportation infrastructure. If a location does not have a metro station, do not suggest a route involving a metro. Only use real, verifiable transport options available at the given locations.**
 
-Given a user's source, destination, preferences, and any additional notes, you will generate a list of 3-4 distinct and plausible routes. The source may be provided as coordinates, in which case you should interpret it as the user's current location.
+Given a user's source, a series of destinations, preferences, and any additional notes, you will generate a list of 3-4 distinct and plausible routes that travel from the source to each destination in order.
 
 For each route, you must provide:
 1.  **A Route Name:** A short, catchy name for the route (e.g., "Speedy Metro Hop", "Budget Bus Journey", "Eco-Conscious Commute").
@@ -85,7 +85,10 @@ For each route, you must provide:
 
 **User Input:**
 *   **Source:** {{{source}}}
-*   **Destination:** {{{destination}}}
+*   **Destinations:**
+    {{#each destinations}}
+    - {{{this}}}
+    {{/each}}
 *   **Preference:** {{{preferences}}}
 *   **Notes:** {{{notes}}}
 

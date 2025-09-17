@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import * as React from 'react';
-import { useForm, type SubmitHandler } from 'react-hook-form';
+import { useForm, type SubmitHandler, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useSearchParams } from 'next/navigation';
@@ -27,7 +27,7 @@ import {
 } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Loader2, ArrowRight, LocateFixed, Sparkles } from 'lucide-react';
+import { Loader2, ArrowRight, LocateFixed, Sparkles, PlusCircle, XCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { CardDescription } from './ui/card';
 import { Textarea } from './ui/textarea';
@@ -39,7 +39,9 @@ import { reverseGeocode } from '@/lib/actions/reverse-geocode';
 
 const formSchema = z.object({
   source: z.string().min(3, { message: 'Source must be at least 3 characters.' }),
-  destination: z.string().min(3, { message: 'Destination must be at least 3 characters.' }),
+  destinations: z.array(z.object({
+    value: z.string().min(3, { message: 'Destination must be at least 3 characters.' }),
+  })).min(1, "At least one destination is required."),
   preferences: z.enum(['fastest', 'cheapest', 'balanced', 'green']),
   notes: z.string().optional(),
 });
@@ -87,16 +89,21 @@ function RoutePlannerFormComponent() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       source: '',
-      destination: '',
+      destinations: [{ value: '' }],
       preferences: 'balanced',
       notes: '',
     },
+  });
+  
+  const { fields, append, remove } = useFieldArray({
+    control: form.control,
+    name: "destinations"
   });
 
   useEffect(() => {
     const destination = searchParams.get('destination');
     if (destination) {
-      form.setValue('destination', destination);
+      form.setValue('destinations.0.value', destination);
     }
   }, [searchParams, form]);
 
@@ -156,9 +163,14 @@ function RoutePlannerFormComponent() {
     setLoading(true);
     setResults(null);
     
+    const preparedData = {
+        ...data,
+        destinations: data.destinations.map(d => d.value)
+    }
+
     if (isAiPowered) {
         try {
-            const suggestions = await getRouteSuggestions(data);
+            const suggestions = await getRouteSuggestions(preparedData);
             setResults(suggestions);
         } catch (error) {
             console.error('Failed to get route suggestions:', error);
@@ -237,19 +249,47 @@ function RoutePlannerFormComponent() {
                     </FormItem>
                   )}
                 />
-                <FormField
-                  control={form.control}
-                  name="destination"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>To</FormLabel>
-                      <FormControl>
-                        <Input placeholder="Enter destination" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                 <div className="space-y-2">
+                     {fields.map((field, index) => (
+                        <FormField
+                            key={field.id}
+                            control={form.control}
+                            name={`destinations.${index}.value`}
+                            render={({ field }) => (
+                                <FormItem>
+                                <FormLabel>To</FormLabel>
+                                <div className="flex items-center gap-2">
+                                    <FormControl>
+                                        <Input placeholder="Enter destination" {...field} />
+                                    </FormControl>
+                                    {fields.length > 1 && (
+                                    <Button
+                                        type="button"
+                                        variant="ghost"
+                                        size="icon"
+                                        onClick={() => remove(index)}
+                                        className="text-muted-foreground hover:text-destructive"
+                                    >
+                                        <XCircle className="h-5 w-5" />
+                                    </Button>
+                                    )}
+                                </div>
+                                <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                    ))}
+                    <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => append({ value: "" })}
+                        className="flex items-center gap-2"
+                        >
+                        <PlusCircle className="h-4 w-4" />
+                        Add Destination
+                    </Button>
+                 </div>
               </div>
 
                <FormField

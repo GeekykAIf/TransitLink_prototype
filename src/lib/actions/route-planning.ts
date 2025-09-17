@@ -6,8 +6,14 @@ import {
   type RoutePlanningOutput,
 } from '@/ai/flows/route-planning-assistance';
 
+// This is a type assertion to fit the new schema that expects an array for destinations
+type ClientRoutePlanningInput = Omit<RoutePlanningInput, 'destinations'> & {
+  destinations: string[];
+};
+
+
 export async function getRouteSuggestions(
-  input: RoutePlanningInput
+  input: ClientRoutePlanningInput
 ): Promise<RoutePlanningOutput> {
   try {
     const routes = await getRoutes(input);
