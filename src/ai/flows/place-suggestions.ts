@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -52,8 +53,11 @@ const placeSuggestionsFlow = ai.defineFlow(
     // Replace placeholder image URLs with real ones from Unsplash
     const suggestionsWithImages = output.map(suggestion => {
       const hint = suggestion.category.toLowerCase().replace(/\s+/g, '-');
-      suggestion.imageUrl = `https://source.unsplash.com/600x400/?${hint}`;
-      return suggestion;
+      // Create a new object to avoid modifying the read-only output
+      return {
+        ...suggestion,
+        imageUrl: `https://source.unsplash.com/600x400/?${hint}`,
+      };
     });
 
     return suggestionsWithImages;
