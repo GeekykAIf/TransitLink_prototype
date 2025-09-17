@@ -29,7 +29,7 @@ const RouteSegmentSchema = z.object({
     .describe('The mode of transport for this segment (e.g., walk, bus, metro, taxi).'),
   duration: z.string().describe('The estimated duration for this segment (e.g., "15 min").'),
   cost: z.number().describe('The estimated cost for this segment in Rupees.'),
-  details: z.string().describe('Specific details for this segment, like bus number or metro line.'),
+  details: z.string().describe('Specific details for this segment, like bus number ("Bus 74A"), metro line ("Blue Line"), or direction ("Walk towards City Park"). This must be provided for all transport segments.'),
 });
 
 // Define the schema for a single complete route suggestion
@@ -75,7 +75,7 @@ For each route, you must provide:
     - \`transportType\`: The mode of transport (e.g., walk, bus, metro, taxi).
     - \`duration\`: Estimated time for the segment.
     - \`cost\`: Estimated cost in Rupees.
-    - \`details\`: Specific info like a bus number ('Bus 74A'), metro line ('Blue Line'), or direction ('Walk towards City Park').
+    - \`details\`: Specific info like a bus number ('Bus 74A'), metro line ('Blue Line'), or direction ('Walk towards City Park'). It is crucial that you provide this for all motorized transport segments.
 3.  **Totals:** The \`totalTime\` and \`totalCost\` for the entire route.
 4.  **User Sentiment:** A brief, imagined summary of the user experience (e.g., "Praised for its scenic views, but can be crowded during peak hours.").
 5.  **An Overall Score:** A score from 1 to 10, balancing cost, time, user sentiment and any additional user notes to determine suitability.
