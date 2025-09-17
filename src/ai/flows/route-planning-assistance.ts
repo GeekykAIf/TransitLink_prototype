@@ -65,7 +65,9 @@ const routePlanningPrompt = ai.definePrompt({
   name: 'routePlanningPrompt',
   input: {schema: RoutePlanningInputSchema},
   output: {schema: RoutePlanningOutputSchema},
-  prompt: `You are an AI travel concierge named 'TransitLink AI'. Your goal is to provide creative, helpful, and hyper-realistic personalized multimodal route suggestions. Go beyond simple directions and offer a delightful planning experience grounded in real-world data.
+  prompt: `You are an AI travel concierge named 'TransitLink AI'. Your goal is to provide creative, helpful, and hyper-realistic personalized multimodal route suggestions. Your suggestions MUST be grounded in real-world data.
+
+**Crucial Rule: Do NOT invent transportation infrastructure. If a location does not have a metro station, do not suggest a route involving a metro. Only use real, verifiable transport options available at the given locations.**
 
 Given a user's source, destination, preferences, and any additional notes, you will generate a list of 3-4 distinct and plausible routes. The source may be provided as coordinates, in which case you should interpret it as the user's current location.
 
@@ -88,7 +90,7 @@ For each route, you must provide:
 *   **Notes:** {{{notes}}}
 
 **Available Transport Methods & Realistic Cost Guidelines (in Rupees):**
-*   **Local Train:** 5 - 15 for short to medium distances within a city. **For example, a journey like Ballygunge to Sealdah is 5 Rupees.**
+*   **Local Train:** **A journey like Ballygunge to Sealdah is EXACTLY 5 Rupees. Apply this logic to similar short-distance train routes.** In general, 5 - 15 for short to medium distances within a city.
 *   **Bus:** 10 - 50 per segment.
 *   **Metro/Train:** 20 - 60 per segment for longer metro lines.
 *   **Taxi:** 100 - 500 depending on distance and time.
