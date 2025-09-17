@@ -61,7 +61,7 @@ export function RouteResults({ results }: RouteResultsProps) {
                                                 <p className="font-semibold">{segment.details}</p>
                                             </div>
                                             <p className="text-muted-foreground whitespace-nowrap">
-                                                {segment.cost.toFixed(2)} &#8377;
+                                                {segment.cost.toFixed(2)} Rupees
                                             </p>
                                         </div>
                                     ))}
@@ -76,7 +76,7 @@ export function RouteResults({ results }: RouteResultsProps) {
                                     </div>
                                     <div className="text-center">
                                         <p className="text-muted-foreground text-xs">Total Cost</p>
-                                        <p className="text-lg">{route.totalCost.toFixed(2)} &#8377;</p>
+                                        <p className="text-lg">{route.totalCost.toFixed(2)} Rupees</p>
                                     </div>
                                 </div>
                             </CardContent>
