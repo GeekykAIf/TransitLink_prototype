@@ -94,6 +94,18 @@ For each route, you must provide:
 *   **Walking/Bike Share:** Should generally have a cost of ₹0 unless it's a rental.
 
 Generate a diverse list of suggestions that reflect the user's preference and notes. For a 'balanced' preference, suggest a route that might combine a metro ride with a scenic walk. For 'cheapest', prioritize buses and walking. For 'fastest', prefer taxis and metro. If the user provides notes, heavily factor them into your suggestions. For example, if they mention "stroller access", avoid routes with many stairs. Ensure the generated data, especially the cost, is realistic and aligns with the provided guidelines. Make the journey sound appealing!`,
+  config: {
+    safetySettings: [
+      {
+        category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
+        threshold: 'BLOCK_ONLY_HIGH',
+      },
+      {
+        category: 'HARM_CATEGORY_HARASSMENT',
+        threshold: 'BLOCK_ONLY_HIGH',
+      },
+    ],
+  },
 });
 
 // Define the Genkit flow for route planning
