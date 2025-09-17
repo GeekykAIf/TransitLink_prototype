@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -277,10 +278,7 @@ const SidebarTrigger = React.forwardRef<
         toggleSidebar()
       }}
       {...props}
-    >
-      <MoreVertical />
-      <span className="sr-only">Toggle Sidebar</span>
-    </Button>
+    />
   )
 })
 SidebarTrigger.displayName = "SidebarTrigger"
