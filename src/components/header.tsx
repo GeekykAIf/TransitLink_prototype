@@ -15,7 +15,7 @@ export function Header() {
       <div className="flex items-center gap-2">
         <SidebarTrigger className="md:hidden" />
         <h1 className="text-xl font-semibold">
-          Welcome to Transit<span className="text-primary">Link</span>
+          Welcome to Transit<span className="text-destructive">Link</span>
         </h1>
       </div>
       <Suspense fallback={null}>
