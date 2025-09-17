@@ -2,7 +2,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -69,140 +69,45 @@ const languageNames: { [key: string]: string } = {
   ar: "Arabic",
 };
 
-export function MainSidebar() {
-  const pathname = usePathname();
-  const { language, setLanguage, t } = useLanguage();
-  const [isEmergency, setIsEmergency] = useState(false);
-  const { toast } = useToast();
-  const { isMobile, setOpenMobile } = useSidebar();
+function EmergencySOS() {
+    const [isEmergency, setIsEmergency] = useState(false);
+    const { toast } = useToast();
 
-  const handleLinkClick = () => {
-    if (isMobile) {
-      setOpenMobile(false);
-    }
-  };
-
-
-  const languageOptions = Object.keys(translations) as (keyof typeof translations)[];
-
-  const handleSos = () => {
-    setIsEmergency(true);
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const { latitude, longitude } = position.coords;
-          toast({
+    const handleSos = () => {
+        setIsEmergency(true);
+        if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+            const { latitude, longitude } = position.coords;
+            toast({
+                variant: 'destructive',
+                title: 'Emergency SOS Activated',
+                description: `Help is on the way. Your location (${latitude.toFixed(4)}, ${longitude.toFixed(4)}) has been shared with emergency services.`,
+                duration: 10000,
+            });
+            setIsEmergency(false);
+            },
+            (error) => {
+            console.error("Error getting location: ", error);
+            toast({
+                variant: 'destructive',
+                title: 'Location Error',
+                description: 'Could not access your location. Please ensure you have granted permission.',
+            });
+            setIsEmergency(false);
+            }
+        );
+        } else {
+        toast({
             variant: 'destructive',
-            title: 'Emergency SOS Activated',
-            description: `Help is on the way. Your location (${latitude.toFixed(4)}, ${longitude.toFixed(4)}) has been shared with emergency services.`,
-            duration: 10000,
-          });
-          setIsEmergency(false);
-        },
-        (error) => {
-          console.error("Error getting location: ", error);
-          toast({
-            variant: 'destructive',
-            title: 'Location Error',
-            description: 'Could not access your location. Please ensure you have granted permission.',
-          });
-          setIsEmergency(false);
+            title: 'Unsupported',
+            description: 'Geolocation is not supported by your browser.',
+        });
+        setIsEmergency(false);
         }
-      );
-    } else {
-      toast({
-        variant: 'destructive',
-        title: 'Unsupported',
-        description: 'Geolocation is not supported by your browser.',
-      });
-      setIsEmergency(false);
-    }
-  };
+    };
 
-
-  return (
-    <Sidebar collapsible="icon">
-      <SidebarHeader>
-        <Logo />
-      </SidebarHeader>
-      <SidebarContent>
-        <SidebarMenu>
-          {menuItems.map((item) => (
-            <SidebarMenuItem key={item.label}>
-              <Link href={item.href} onClick={handleLinkClick}>
-                <SidebarMenuButton
-                  isActive={pathname === item.href}
-                  tooltip={t(item.label)}
-                >
-                  <item.icon />
-                  <span>{t(item.label)}</span>
-                </SidebarMenuButton>
-              </Link>
-            </SidebarMenuItem>
-          ))}
-        </SidebarMenu>
-        <SidebarSeparator />
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <Link href="/profile" onClick={handleLinkClick} passHref>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname === '/profile'}
-                tooltip={t('Profile')}
-              >
-                <span>
-                  <User />
-                  <span>{t('Profile')}</span>
-                </span>
-              </SidebarMenuButton>
-            </Link>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <Link href="/settings" onClick={handleLinkClick} passHref>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname === '/settings'}
-                tooltip={t('Settings')}
-              >
-                <span>
-                  <Settings />
-                  <span>{t('Settings')}</span>
-                </span>
-              </SidebarMenuButton>
-            </Link>
-          </SidebarMenuItem>
-            <SidebarMenuItem>
-                <Link href="/notifications" onClick={handleLinkClick} passHref>
-                    <SidebarMenuButton
-                    asChild
-                    isActive={pathname === '/notifications'}
-                    tooltip={t('Notifications')}
-                    >
-                     <span>
-                        <Bell />
-                        <span>{t('Notifications')}</span>
-                     </span>
-                    </SidebarMenuButton>
-                </Link>
-            </SidebarMenuItem>
-          <SidebarMenuItem>
-            <Link href="/support" onClick={handleLinkClick} passHref>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname === '/support'}
-                tooltip={t('Help & Support')}
-              >
-                <span>
-                  <HelpCircle />
-                  <span>{t('Help & Support')}</span>
-                </span>
-              </SidebarMenuButton>
-            </Link>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarContent>
-      <SidebarSeparator />
-      <SidebarFooter className="flex flex-col gap-2 p-2">
+    return (
         <AlertDialog>
           <AlertDialogTrigger asChild>
             <Button variant="destructive" className="w-full gap-2 group-data-[collapsible=icon]:w-auto group-data-[collapsible=icon]:aspect-square" disabled={isEmergency}>
@@ -232,7 +137,94 @@ export function MainSidebar() {
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
+    )
+}
 
+export function MainSidebar() {
+  const pathname = usePathname();
+  const { language, setLanguage, t } = useLanguage();
+  const { isMobile, setOpenMobile } = useSidebar();
+
+  const handleLinkClick = () => {
+    if (isMobile) {
+      setOpenMobile(false);
+    }
+  };
+
+  const languageOptions = Object.keys(translations) as (keyof typeof translations)[];
+
+  return (
+    <Sidebar collapsible="icon">
+      <SidebarHeader>
+        <Logo />
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarMenu>
+          {menuItems.map((item) => (
+             <SidebarMenuItem key={item.label} asChild>
+                <Link href={item.href} onClick={handleLinkClick}>
+                    <SidebarMenuButton
+                    isActive={pathname === item.href}
+                    tooltip={t(item.label)}
+                    >
+                    <item.icon />
+                    <span>{t(item.label)}</span>
+                    </SidebarMenuButton>
+                </Link>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+        <SidebarSeparator />
+        <SidebarMenu>
+           <SidebarMenuItem asChild>
+            <Link href="/profile" onClick={handleLinkClick}>
+              <SidebarMenuButton
+                isActive={pathname === '/profile'}
+                tooltip={t('Profile')}
+              >
+                <User />
+                <span>{t('Profile')}</span>
+              </SidebarMenuButton>
+            </Link>
+          </SidebarMenuItem>
+           <SidebarMenuItem asChild>
+            <Link href="/settings" onClick={handleLinkClick}>
+              <SidebarMenuButton
+                isActive={pathname === '/settings'}
+                tooltip={t('Settings')}
+              >
+                <Settings />
+                <span>{t('Settings')}</span>
+              </SidebarMenuButton>
+            </Link>
+          </SidebarMenuItem>
+            <SidebarMenuItem asChild>
+                <Link href="/notifications" onClick={handleLinkClick}>
+                    <SidebarMenuButton
+                    isActive={pathname === '/notifications'}
+                    tooltip={t('Notifications')}
+                    >
+                        <Bell />
+                        <span>{t('Notifications')}</span>
+                    </SidebarMenuButton>
+                </Link>
+            </SidebarMenuItem>
+          <SidebarMenuItem asChild>
+            <Link href="/support" onClick={handleLinkClick}>
+              <SidebarMenuButton
+                isActive={pathname === '/support'}
+                tooltip={t('Help & Support')}
+              >
+                  <HelpCircle />
+                  <span>{t('Help & Support')}</span>
+              </SidebarMenuButton>
+            </Link>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarContent>
+      <SidebarSeparator />
+      <SidebarFooter className="flex flex-col gap-2 p-2">
+        <EmergencySOS />
         <div className="flex w-full items-center justify-center gap-1 group-data-[collapsible=icon]:flex-col">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
