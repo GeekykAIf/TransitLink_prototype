@@ -27,7 +27,7 @@ import {
 } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
-import { Loader2, ArrowRight, LocateFixed, MoreHorizontal } from 'lucide-react';
+import { Loader2, ArrowRight, LocateFixed, MoreHorizontal, Sparkles } from 'lucide-react';
 import { TransportIcon } from './transport-icon';
 import { Badge } from './ui/badge';
 import { useToast } from '@/hooks/use-toast';
@@ -120,15 +120,23 @@ function RoutePlannerFormComponent() {
     <div className="space-y-8">
       <Card>
         <CardHeader>
-          <CardTitle>Plan Your Journey</CardTitle>
-          <CardDescription>
-            Find the best routes for your travel.
-          </CardDescription>
+          <div className="flex items-start justify-between">
+            <div>
+              <CardTitle>Plan Your Journey</CardTitle>
+              <CardDescription>
+                Let our AI find the best routes for your travel needs.
+              </CardDescription>
+            </div>
+            <Badge variant="outline" className="flex items-center gap-2 border-primary/50 text-primary">
+              <Sparkles className="h-4 w-4" />
+              <span>AI Powered</span>
+            </Badge>
+          </div>
         </CardHeader>
         <CardContent>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-end">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
                 <FormField
                   control={form.control}
                   name="source"
@@ -146,7 +154,7 @@ function RoutePlannerFormComponent() {
                           onClick={handleUseMyLocation}
                           aria-label="Use my location"
                         >
-                          <LocateFixed className="h-4 w-4" />
+                          <LocateFixed />
                         </Button>
                       </div>
                       <FormMessage />
@@ -173,7 +181,7 @@ function RoutePlannerFormComponent() {
                 name="notes"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Notes (Optional)</FormLabel>
+                    <FormLabel>Preferences & Notes (Optional)</FormLabel>
                     <FormControl>
                       <Textarea
                         placeholder="e.g., 'I need a route with wheelchair access' or 'I want a scenic route'"
@@ -186,13 +194,13 @@ function RoutePlannerFormComponent() {
                 )}
               />
 
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-end">
-                <FormField
+              <div className="grid grid-cols-1 gap-4 pt-2 md:grid-cols-3 md:gap-6">
+                 <FormField
                   control={form.control}
                   name="preferences"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Preference</FormLabel>
+                      <FormLabel>Route Preference</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
@@ -212,94 +220,109 @@ function RoutePlannerFormComponent() {
                     </FormItem>
                   )}
                 />
-                <Button type="submit" disabled={loading} className="w-full md:w-auto">
-                  {loading ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Searching...
-                    </>
-                  ) : (
-                    <>
-                    Find Routes
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                    </>
-                  )}
-                </Button>
+                <div className="md:col-span-2 flex items-end">
+                    <Button type="submit" disabled={loading} className="w-full" size="lg">
+                    {loading ? (
+                        <>
+                        <Loader2 className="mr-2 animate-spin" />
+                        Searching...
+                        </>
+                    ) : (
+                        <>
+                        Find Routes
+                        <ArrowRight className="ml-2" />
+                        </>
+                    )}
+                    </Button>
+                </div>
               </div>
             </form>
           </Form>
         </CardContent>
       </Card>
       {loading && (
-        <div className="flex items-center justify-center rounded-lg border border-dashed p-12 text-center">
-            <div className="flex flex-col items-center gap-2 text-muted-foreground">
-                <Loader2 className="h-8 w-8 animate-spin" />
-                <p>Finding the best routes for you...</p>
+        <div className="flex items-center justify-center rounded-lg border-2 border-dashed p-24 text-center">
+            <div className="flex flex-col items-center gap-4 text-muted-foreground">
+                <Loader2 className="h-10 w-10 animate-spin text-primary" />
+                <p className="text-lg font-medium">Finding the best routes for you...</p>
+                <p className="text-sm">Our AI is analyzing paths, traffic, and your preferences.</p>
             </div>
         </div>
       )}
       {results && (
-        <div className="space-y-4">
-          <h2 className="text-2xl font-bold">Suggested Routes</h2>
+        <div className="space-y-6">
+          <h2 className="text-3xl font-bold tracking-tight">Suggested Routes</h2>
           {results.length > 0 ? (
-            results.map((route, index) => (
-              <Card key={index}>
-                <CardHeader>
-                    <CardTitle>{route.routeName}</CardTitle>
-                    <CardDescription>{route.userSentimentSummary}</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                    <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-                        {route.segments.map((segment, i) => (
-                            <React.Fragment key={i}>
-                                <div className="flex flex-col items-center gap-1 text-center">
-                                    <TransportIcon transportType={segment.transportType} className="h-6 w-6" />
-                                    <span className="text-xs font-semibold uppercase">{segment.transportType}</span>
+            <div className="grid gap-6 lg:grid-cols-2">
+                {results.map((route, index) => (
+                <Card key={index} className="flex flex-col">
+                    <CardHeader>
+                        <div className="flex justify-between items-start">
+                            <div>
+                                <CardTitle>{route.routeName}</CardTitle>
+                                <CardDescription>{route.userSentimentSummary}</CardDescription>
+                            </div>
+                             <Badge variant={route.overallScore > 7 ? 'default' : route.overallScore > 4 ? 'secondary' : 'destructive'} className="text-base">
+                                {route.overallScore}/10
+                            </Badge>
+                        </div>
+                    </CardHeader>
+                    <CardContent className="space-y-4 flex-1">
+                        <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground rounded-lg bg-muted p-4">
+                            {route.segments.map((segment, i) => (
+                                <React.Fragment key={i}>
+                                    <div className="flex flex-col items-center gap-1.5 text-center w-20">
+                                        <TransportIcon transportType={segment.transportType} className="h-7 w-7 text-primary" />
+                                        <span className="text-xs font-semibold uppercase">{segment.transportType}</span>
+                                        <span className="text-xs">{segment.duration}</span>
+                                    </div>
+                                    {i < route.segments.length - 1 && <MoreHorizontal className="h-5 w-5 text-muted-foreground/50" />}
+                                </React.Fragment>
+                            ))}
+                        </div>
+
+                        <Separator />
+
+                        <div className="space-y-3">
+                            {route.segments.map((segment, i) => (
+                            <div key={i} className="flex items-center gap-4 text-sm">
+                                <TransportIcon transportType={segment.transportType} className="h-5 w-5 text-muted-foreground" />
+                                <div className="flex-1">
+                                    <p className="font-semibold">{segment.details}</p>
                                 </div>
-                                {i < route.segments.length - 1 && <MoreHorizontal className="h-5 w-5" />}
-                            </React.Fragment>
-                        ))}
-                    </div>
-
-                    <Separator />
-
-                    <div className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
-                        {route.segments.map((segment, i) => (
-                           <div key={i} className="flex flex-col gap-1">
-                                <p className="font-semibold">{segment.details}</p>
-                                <p className="text-muted-foreground">
-                                    {segment.duration} &bull; {segment.cost.toFixed(2)} Rupees
+                                <p className="text-muted-foreground whitespace-nowrap">
+                                     {segment.cost.toFixed(2)} &#8377;
                                 </p>
                             </div>
-                        ))}
-                    </div>
+                            ))}
+                        </div>
 
-                    <Separator />
+                        <Separator />
 
-                    <div className="flex items-center justify-between font-semibold">
-                        <div className="text-center">
-                            <p className="text-muted-foreground text-xs">Total Time</p>
-                            <p>{route.totalTime}</p>
+                        <div className="flex items-center justify-between font-semibold">
+                            <div className="text-center">
+                                <p className="text-muted-foreground text-xs">Total Time</p>
+                                <p className="text-lg">{route.totalTime}</p>
+                            </div>
+                            <div className="text-center">
+                                <p className="text-muted-foreground text-xs">Total Cost</p>
+                                <p className="text-lg">{route.totalCost.toFixed(2)} &#8377;</p>
+                            </div>
                         </div>
-                         <div className="text-center">
-                            <p className="text-muted-foreground text-xs">Total Cost</p>
-                            <p>{route.totalCost.toFixed(2)} Rupees</p>
-                        </div>
-                        <div className="text-center">
-                           <p className="text-muted-foreground text-xs">Score</p>
-                           <Badge variant={route.overallScore > 7 ? 'default' : route.overallScore > 4 ? 'secondary' : 'destructive'}>
-                            {route.overallScore}/10
-                           </Badge>
-                        </div>
-                    </div>
-                </CardContent>
-                <CardFooter>
-                    <Button className="w-full">Book Now</Button>
-                </CardFooter>
-              </Card>
-            ))
+                    </CardContent>
+                    <CardFooter>
+                        <Button className="w-full" size="lg">Book Now</Button>
+                    </CardFooter>
+                </Card>
+                ))}
+            </div>
           ) : (
-            <p>No routes found. Please try different locations.</p>
+             <div className="flex items-center justify-center rounded-lg border-2 border-dashed p-24 text-center">
+                <div className="flex flex-col items-center gap-4 text-muted-foreground">
+                    <h3 className="text-xl font-semibold">No Routes Found</h3>
+                    <p className="max-w-sm">We couldn't find any routes based on your criteria. Please try different locations or adjust your preferences.</p>
+                </div>
+            </div>
           )}
         </div>
       )}
