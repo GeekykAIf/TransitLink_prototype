@@ -12,6 +12,7 @@ const SuggestedPlaceSchema = z.object({
   name: z.string().describe('The name of the suggested place.'),
   description: z.string().describe('A short, compelling description of the place.'),
   category: z.string().describe('The category of the place (e.g., Park, Museum, Restaurant, Landmark).'),
+  imageUrl: z.string().url().describe('A URL for a high-quality, visually appealing image of the place.'),
 });
 
 // Define the schema for the place suggestions output, which is a list of places

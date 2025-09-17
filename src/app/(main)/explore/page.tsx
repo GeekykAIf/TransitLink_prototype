@@ -105,7 +105,7 @@ export default function ExplorePage() {
                 <CardContent className="p-0">
                   <div className="relative h-48 w-full">
                     <Image
-                      src={`https://picsum.photos/seed/${110 + index}/600/400`}
+                      src={place.imageUrl}
                       alt={place.name}
                       fill
                       style={{ objectFit: 'cover' }}

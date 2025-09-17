@@ -32,7 +32,7 @@ User's Location:
 *   Latitude: {{{latitude}}}
 *   Longitude: {{{longitude}}}
 
-Provide a list of 5 suggestions. For each place, include its name, a brief, engaging description, and a category (like "Park", "Museum", "Restaurant", "Landmark", "Shopping"). Ensure the suggestions are varied and plausible for the general area a user might be in.`,
+Provide a list of 5 suggestions. For each place, include its name, a brief, engaging description, a category (like "Park", "Museum", "Restaurant", "Landmark", "Shopping"), and a visually appealing, high-quality image URL from a source like Unsplash. Ensure the suggestions are varied and plausible for the general area a user might be in.`,
 });
 
 // Define the Genkit flow for place suggestions
@@ -44,6 +44,18 @@ const placeSuggestionsFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await placeSuggestionsPrompt(input);
-    return output!;
+    
+    if (!output) {
+      return [];
+    }
+
+    // Replace placeholder image URLs with real ones from Unsplash
+    const suggestionsWithImages = output.map(suggestion => {
+      const hint = suggestion.category.toLowerCase().replace(/\s+/g, '-');
+      suggestion.imageUrl = `https://source.unsplash.com/600x400/?${hint}`;
+      return suggestion;
+    });
+
+    return suggestionsWithImages;
   }
 );

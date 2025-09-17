@@ -3,37 +3,37 @@
     {
       "id": "explore-1",
       "description": "Metropolis Grand Central",
-      "imageUrl": "https://picsum.photos/seed/101/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1516932479532-a1312d32a933?q=80&w=600&auto=format&fit=crop",
       "imageHint": "train station"
     },
     {
       "id": "explore-2",
       "description": "Riverside Park",
-      "imageUrl": "https://picsum.photos/seed/102/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1500964757637-c85e8a162699?q=80&w=600&auto=format&fit=crop",
       "imageHint": "city park"
     },
     {
       "id": "explore-3",
       "description": "Downtown Art Museum",
-      "imageUrl": "https://picsum.photos/seed/103/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?q=80&w=600&auto=format&fit=crop",
       "imageHint": "art museum"
     },
     {
       "id": "explore-4",
       "description": "The Tech Sphere",
-      "imageUrl": "https://picsum.photos/seed/104/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1534447677768-be436a0976f2?q=80&w=600&auto=format&fit=crop",
       "imageHint": "modern architecture"
     },
     {
       "id": "explore-5",
       "description": "Oceanview Pier",
-      "imageUrl": "https://picsum.photos/seed/105/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1519046904884-53103b34b206?q=80&w=600&auto=format&fit=crop",
       "imageHint": "pier ocean"
     },
     {
       "id": "explore-6",
       "description": "Historic Market Square",
-      "imageUrl": "https://picsum.photos/seed/106/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1533929736458-ca58898168f2?q=80&w=600&auto=format&fit=crop",
       "imageHint": "market square"
     }
   ]
