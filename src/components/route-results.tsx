@@ -4,9 +4,9 @@ import type { RoutePlanningOutput } from '@/ai/flows/route-planning-assistance';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter, CardDescription } from '@/components/ui/card';
 import { Badge } from './ui/badge';
 import { TransportIcon } from './transport-icon';
-import { MoreHorizontal, Leaf } from 'lucide-react';
-import { Separator } from './ui/separator';
+import { Leaf, Clock, Wallet } from 'lucide-react';
 import { Button } from './ui/button';
+import { Separator } from './ui/separator';
 
 interface RouteResultsProps {
     results: RoutePlanningOutput;
@@ -17,7 +17,7 @@ export function RouteResults({ results }: RouteResultsProps) {
         <div className="space-y-6">
             <h2 className="text-3xl font-bold tracking-tight">Suggested Routes</h2>
             {results.length > 0 ? (
-                <div className="grid gap-6 lg:grid-cols-2">
+                <div className="grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
                     {results.map((route, index) => (
                         <Card key={index} className="flex flex-col">
                             <CardHeader>
@@ -26,7 +26,7 @@ export function RouteResults({ results }: RouteResultsProps) {
                                         <CardTitle>{route.routeName}</CardTitle>
                                         <CardDescription>{route.userSentimentSummary}</CardDescription>
                                     </div>
-                                    <Badge variant={route.overallScore > 7 ? 'default' : route.overallScore > 4 ? 'secondary' : 'destructive'} className="text-base">
+                                    <Badge variant={route.overallScore > 7 ? 'default' : route.overallScore > 4 ? 'secondary' : 'destructive'} className="text-base flex-shrink-0">
                                         {route.overallScore}/10
                                     </Badge>
                                 </div>
@@ -38,45 +38,42 @@ export function RouteResults({ results }: RouteResultsProps) {
                                 )}
                             </CardHeader>
                             <CardContent className="space-y-4 flex-1">
-                                <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground rounded-lg bg-muted p-4">
+                                <div className="space-y-4">
                                     {route.segments.map((segment, i) => (
-                                        <React.Fragment key={i}>
-                                            <div className="flex flex-col items-center gap-1.5 text-center w-20">
-                                                <TransportIcon transportType={segment.transportType} className="h-7 w-7 text-primary" />
-                                                <span className="text-xs font-semibold uppercase">{segment.transportType}</span>
-                                                <span className="text-xs">{segment.duration}</span>
+                                       <div key={i} className="relative flex gap-4">
+                                            <div className="flex flex-col items-center">
+                                                <div className="flex items-center justify-center h-10 w-10 rounded-full bg-muted border">
+                                                    <TransportIcon transportType={segment.transportType} className="h-6 w-6 text-primary" />
+                                                </div>
+                                                {i < route.segments.length - 1 && (
+                                                <div className="flex-1 w-px bg-border my-2" />
+                                                )}
                                             </div>
-                                            {i < route.segments.length - 1 && <MoreHorizontal className="h-5 w-5 text-muted-foreground/50" />}
-                                        </React.Fragment>
-                                    ))}
-                                </div>
-
-                                <Separator />
-
-                                <div className="space-y-3">
-                                    {route.segments.map((segment, i) => (
-                                        <div key={i} className="flex items-center gap-4 text-sm">
-                                            <TransportIcon transportType={segment.transportType} className="h-5 w-5 text-muted-foreground" />
-                                            <div className="flex-1">
+                                            <div className="flex-1 pb-4">
                                                 <p className="font-semibold">{segment.details}</p>
+                                                <p className="text-sm text-muted-foreground">{segment.transportType} &middot; {segment.duration}</p>
+                                                <p className="text-sm font-medium">{segment.cost > 0 ? `${segment.cost.toFixed(2)} Rupees` : 'Free'}</p>
                                             </div>
-                                            <p className="text-muted-foreground whitespace-nowrap">
-                                                {segment.cost.toFixed(2)} Rupees
-                                            </p>
                                         </div>
                                     ))}
                                 </div>
 
                                 <Separator />
 
-                                <div className="flex items-center justify-between font-semibold">
-                                    <div className="text-center">
-                                        <p className="text-muted-foreground text-xs">Total Time</p>
-                                        <p className="text-lg">{route.totalTime}</p>
+                                <div className="grid grid-cols-2 gap-4 text-sm">
+                                     <div className="flex items-center gap-2">
+                                        <Clock className="h-5 w-5 text-muted-foreground" />
+                                        <div>
+                                            <p className="text-muted-foreground">Total Time</p>
+                                            <p className="font-semibold">{route.totalTime}</p>
+                                        </div>
                                     </div>
-                                    <div className="text-center">
-                                        <p className="text-muted-foreground text-xs">Total Cost</p>
-                                        <p className="text-lg">{route.totalCost.toFixed(2)} Rupees</p>
+                                    <div className="flex items-center gap-2">
+                                        <Wallet className="h-5 w-5 text-muted-foreground" />
+                                        <div>
+                                            <p className="text-muted-foreground">Total Cost</p>
+                                            <p className="font-semibold">{route.totalCost.toFixed(2)} Rupees</p>
+                                        </div>
                                     </div>
                                 </div>
                             </CardContent>
